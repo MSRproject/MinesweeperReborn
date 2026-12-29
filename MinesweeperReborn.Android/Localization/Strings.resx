@@ -451,7 +451,7 @@ Megnyitja a GitHub Releases oldalt?</value>
     <value>Szélesség (9–30):</value>
   </data>
   <data name="MinesRange" xml:space="preserve">
-    <value>Aknák (10-{1}):</value>
+    <value>Aknák ({0}-{1}):</value>
   </data>
   <data name="PlaySounds" xml:space="preserve">
     <value>Hangok lejátszása</value>
