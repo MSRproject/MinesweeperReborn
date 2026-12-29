@@ -148,6 +148,15 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Zászlózás rezgés időtartama (ms).
+        /// </summary>
+        public static string ActionVibrationDuration {
+            get {
+                return ResourceManager.GetString("ActionVibrationDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Haladó.
         /// </summary>
         public static string Advanced {
@@ -355,24 +364,6 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Mező jelölés beállításai.
-        /// </summary>
-        public static string FieldMarkingSettings {
-            get {
-                return ResourceManager.GetString("FieldMarkingSettings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hosszú nyomás időtartama (ms).
-        /// </summary>
-        public static string LongPressDuration {
-            get {
-                return ResourceManager.GetString("LongPressDuration", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Angol.
         /// </summary>
         public static string English {
@@ -387,6 +378,15 @@ namespace MinesweeperReborn.Localization {
         public static string Exit {
             get {
                 return ResourceManager.GetString("Exit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mező jelölés beállításai.
+        /// </summary>
+        public static string FieldMarkingSettings {
+            get {
+                return ResourceManager.GetString("FieldMarkingSettings", resourceCulture);
             }
         }
         
@@ -634,11 +634,29 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hosszú nyomás időtartama (ms).
+        /// </summary>
+        public static string LongPressDuration {
+            get {
+                return ResourceManager.GetString("LongPressDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Aknák (10-{1}):.
         /// </summary>
         public static string MinesRange {
             get {
                 return ResourceManager.GetString("MinesRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ásás rezgés időtartama (ms).
+        /// </summary>
+        public static string MineVibrationDuration {
+            get {
+                return ResourceManager.GetString("MineVibrationDuration", resourceCulture);
             }
         }
         
@@ -783,6 +801,15 @@ namespace MinesweeperReborn.Localization {
         public static string RestartToApply {
             get {
                 return ResourceManager.GetString("RestartToApply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Biztonságos kezdés.
+        /// </summary>
+        public static string SafeStart {
+            get {
+                return ResourceManager.GetString("SafeStart", resourceCulture);
             }
         }
         
@@ -1202,25 +1229,7 @@ namespace MinesweeperReborn.Localization {
                 return ResourceManager.GetString("UpdateTitle", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Zászlózás rezgés időtartama (ms).
-        /// </summary>
-        public static string ActionVibrationDuration {
-            get {
-                return ResourceManager.GetString("ActionVibrationDuration", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Ásás rezgés időtartama (ms).
-        /// </summary>
-        public static string MineVibrationDuration {
-            get {
-                return ResourceManager.GetString("MineVibrationDuration", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Rezgés.
         /// </summary>

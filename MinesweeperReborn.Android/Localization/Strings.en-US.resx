@@ -516,4 +516,7 @@ Open the GitHub Releases page?</value>
   <data name="DiscordState" xml:space="preserve">
     <value>{0}x{1} board with {2} mines</value>
   </data>
+  <data name="SafeStart" xml:space="preserve">
+    <value>Safe start</value>
+  </data>
 </root>
