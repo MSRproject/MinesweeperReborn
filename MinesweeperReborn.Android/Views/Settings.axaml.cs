@@ -77,7 +77,7 @@ namespace MinesweeperReborn.Views
 
         private void CalcMaxMines()
         {
-            MaxMines = (int)Math.Round((Convert.ToInt32(tbHeight.Text) * Convert.ToInt32(tbWidth.Text)) * 0.80);
+            MaxMines = (int)Math.Floor((Convert.ToInt32(tbHeight.Text) * Convert.ToInt32(tbWidth.Text)) * 0.80);
             MineCountText.Text = string.Format(Strings.MinesRange, 10, MaxMines);
         }
         private void tbHeight_TextChanged(object? sender, TextChangedEventArgs e)
