@@ -12,25 +12,10 @@ permissions:
 jobs:
   build-android:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout app
         uses: actions/checkout@v4
-
-      - name: Checkout MinesweeperCore
-        uses: actions/checkout@v4
-        with:
-          repository: vgeri108/MinesweeperCore
-          path: MinesweeperCore
-
-      - name: Link MinesweeperCore for the Android project
-        shell: bash
-        run: |
-          core_link="$(dirname "$GITHUB_WORKSPACE")/MinesweeperCore"
-          if [[ -e "$core_link" ]]; then
-            echo "MinesweeperCore link location already exists: $core_link"
-            exit 1
-          fi
-          ln -s "$GITHUB_WORKSPACE/MinesweeperCore" "$core_link"
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -55,7 +40,7 @@ jobs:
             release_tag="$GITHUB_REF_NAME"
           else
             version="$(sed -nE 's/.*<Version>([^<]+)<\/Version>.*/\1/p' MinesweeperReborn/MinesweeperReborn.csproj | head -n 1)"
-            release_tag="$version"
+            release_tag="v$version"
           fi
 
           if [[ -z "$version" ]]; then
@@ -65,6 +50,11 @@ jobs:
 
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "release_tag=$release_tag" >> "$GITHUB_OUTPUT"
+
+      - name: Restore
+        run: |
+          dotnet restore "MinesweeperReborn.Android/MinesweeperReborn.Android.csproj" \
+            -p:RestoreSources=https://api.nuget.org/v3/index.json
 
       - name: Prepare signing keystore
         env:
@@ -94,6 +84,7 @@ jobs:
           dotnet publish "MinesweeperReborn.Android/MinesweeperReborn.Android.csproj" \
             -c Release \
             -f net10.0-android \
+            --no-restore \
             -p:AndroidPackageFormat=apk \
             -p:AndroidSigningKeyStore="$RUNNER_TEMP/MinesweeperReborn.keystore" \
             -p:ApplicationVersion="$GITHUB_RUN_NUMBER" \
@@ -171,6 +162,7 @@ jobs:
 
           shopt -s nullglob
           apks=(MinesweeperReborn.Android/bin/Release/net10.0-android/publish/*.apk)
+
           if [[ ${#apks[@]} -eq 0 ]]; then
             echo "No APK was produced."
             exit 1
