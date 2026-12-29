@@ -6,7 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="MinesweeperReborn.Views.Settings"
         Width="430"
-        Height="440"
+        Height="450"
         CanResize="False"
         FontSize="12"
         Title="{x:Static loc:Strings.Settings}">

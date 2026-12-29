@@ -6,7 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="MinesweeperReborn.Views.AppSettingsMenu"
         Width="430"
-        Height="440"
+        Height="450"
         CanResize="False"
         Title="{x:Static loc:Strings.ApplicationSettings}">
     <Grid Margin="5">
@@ -22,7 +22,7 @@
                         <CheckBox x:Name="UpdateCheck" Margin="0,0,0,0" IsChecked="True">
                             <TextBlock Text="{x:Static loc:Strings.CheckForUpdatesOnStartup}"/>
                         </CheckBox>
-                        <Button Classes="dialog-button" x:Name="CheckUpdates" Content="{x:Static loc:Strings.CheckForUpdates}" Margin="5" Click="CheckUpdates_Click"/>
+                        <Button Classes="dialog-button" x:Name="CheckUpdates" Content="{x:Static loc:Strings.CheckForUpdates}" Margin="5" Click="CheckUpdates_Click" Width="400"/>
                     </StackPanel>
                 </GroupBox>
                 <GroupBox Header="{x:Static loc:Strings.Language}">
