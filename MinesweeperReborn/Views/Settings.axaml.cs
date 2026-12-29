@@ -125,8 +125,8 @@ namespace MinesweeperReborn.Views
             bool Valid = int.TryParse(tbMines.Text, out value);
             if ((!Valid || tbMines.Text.Contains(' ')) && tbMines.Text.Length > 0)
             {
-                tbMines.Text = tbMines.Text.Remove(tbHeight.Text.Length - 1);
-                tbMines.CaretIndex = tbHeight.Text.Length;
+                tbMines.Text = tbMines.Text.Remove(tbMines.Text.Length - 1);
+                tbMines.CaretIndex = tbMines.Text.Length;
             }
         }
 
