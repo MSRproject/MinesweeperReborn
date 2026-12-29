@@ -519,4 +519,7 @@ Megnyitja a GitHub Releases oldalt?</value>
   <data name="DiscordState" xml:space="preserve">
     <value>{0}x{1} pálya {2} aknával</value>
   </data>
+  <data name="SafeStart" xml:space="preserve">
+    <value>Biztonságos kezdés</value>
+  </data>
 </root>

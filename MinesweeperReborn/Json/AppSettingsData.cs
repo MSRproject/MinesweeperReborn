@@ -35,6 +35,7 @@ namespace MinesweeperReborn
         public bool AlwaysContinueSavedGame { get; set; }
         public bool AlwaysSaveGameOnExit { get; set; }
         public bool EnableQuestionMarks { get; set; }
+        public bool SafeStart {  get; set; }
         public bool AutomaticUpdateSearch { get; set; } = true;
         public AppThemePreference ThemePreference { get; set; } = AppThemePreference.System;
         public int MineVibration { get; set; }

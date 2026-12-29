@@ -824,6 +824,15 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Biztonságos kezdés.
+        /// </summary>
+        public static string SafeStart {
+            get {
+                return ResourceManager.GetString("SafeStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mentések.
         /// </summary>
         public static string SavedGames {

@@ -51,6 +51,7 @@ namespace MinesweeperReborn
                 AlwaysContinueSavedGame = AppSettings.AlwaysContinueSavedGame,
                 AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
                 EnableQuestionMarks = AppSettings.EnableQuestionMarks,
+                SafeStart = MinesweeperCore.CoreSettings.SafeStart,
                 AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
                 ThemePreference = AppSettings.ThemePreference,
                 MineVibration = AppSettings.MineVibration,
@@ -79,6 +80,7 @@ namespace MinesweeperReborn
                     AlwaysContinueSavedGame = AppSettings.AlwaysContinueSavedGame,
                     AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
                     EnableQuestionMarks = AppSettings.EnableQuestionMarks,
+                    SafeStart = MinesweeperCore.CoreSettings.SafeStart,
                     AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
                     ThemePreference = AppSettings.ThemePreference,
                     MineVibration = AppSettings.MineVibration,
@@ -103,6 +105,7 @@ namespace MinesweeperReborn
             AppSettings.AlwaysContinueSavedGame = data.AlwaysContinueSavedGame;
             AppSettings.AlwaysSaveGameOnExit = data.AlwaysSaveGameOnExit;
             AppSettings.EnableQuestionMarks = data.EnableQuestionMarks;
+            MinesweeperCore.CoreSettings.SafeStart = data.SafeStart;
             AppSettings.AutomaticUpdateSearch = data.AutomaticUpdateSearch;
             AppSettings.ThemePreference = data.ThemePreference;
             AppSettings.MineVibration = data.MineVibration;
