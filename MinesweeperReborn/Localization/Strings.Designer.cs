@@ -347,6 +347,15 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Letöltés folyamatban....
+        /// </summary>
+        public static string DownloadInProgress {
+            get {
+                return ResourceManager.GetString("DownloadInProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Kérdőjelek engedélyezése (kétszer kattintás a jobb egérgombbal).
         /// </summary>
         public static string EnableQuestionMarks {
