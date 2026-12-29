@@ -9,64 +9,66 @@
         Height="450"
         CanResize="False"
         Title="{x:Static loc:Strings.ApplicationSettings}">
-    <Grid Margin="5">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <ScrollViewer Grid.Row="0">
-            <StackPanel>
-                <GroupBox Header="{x:Static loc:Strings.UpdateSettings}">
-                    <StackPanel>
-                        <CheckBox x:Name="UpdateCheck" Margin="0,0,0,0" IsChecked="True">
-                            <TextBlock Text="{x:Static loc:Strings.CheckForUpdatesOnStartup}"/>
-                        </CheckBox>
-                        <Button Classes="dialog-button" x:Name="CheckUpdates" Content="{x:Static loc:Strings.CheckForUpdates}" Margin="5" Click="CheckUpdates_Click" Width="400"/>
-                    </StackPanel>
-                </GroupBox>
-                <GroupBox Header="{x:Static loc:Strings.Language}">
-                    <ComboBox x:Name="LanguagePreferenceComboBox" Margin="5">
-                        <ComboBoxItem Content="{x:Static loc:Strings.SystemLanguage}" Tag="System"/>
-                        <ComboBoxItem Content="{x:Static loc:Strings.Hungarian}" Tag="Hungarian"/>
-                        <ComboBoxItem Content="{x:Static loc:Strings.English}" Tag="English"/>
-                    </ComboBox>
-                </GroupBox>
-                <GroupBox Header="{x:Static loc:Strings.ThemeAppearance}">
-                    <ComboBox x:Name="ThemePreferenceComboBox" Margin="5">
-                        <ComboBoxItem Content="{x:Static loc:Strings.SystemTheme}" Tag="System"/>
-                        <ComboBoxItem Content="{x:Static loc:Strings.LightTheme}" Tag="Light"/>
-                        <ComboBoxItem Content="{x:Static loc:Strings.DarkTheme}" Tag="Dark"/>
-                    </ComboBox>
-                </GroupBox>
-                <GroupBox Header="{x:Static loc:Strings.SavedGames}">
-                    <StackPanel>
-                        <CheckBox x:Name="ContinueSaved" Content="{x:Static loc:Strings.AlwaysContinueSavedGame}" Margin="0,0,0,8"/>
-                        <CheckBox x:Name="SaveExit" Content="{x:Static loc:Strings.AlwaysSaveOnExit}" Margin="0,0,0,8"/>
-                    </StackPanel>
-                </GroupBox>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <ScrollViewer Grid.Row="0">
+                <StackPanel>
+                    <GroupBox Header="{x:Static loc:Strings.UpdateSettings}">
+                        <StackPanel>
+                            <CheckBox x:Name="UpdateCheck" Margin="0,0,0,0" IsChecked="True">
+                                <TextBlock Text="{x:Static loc:Strings.CheckForUpdatesOnStartup}"/>
+                            </CheckBox>
+                            <Button Classes="dialog-button" x:Name="CheckUpdates" Content="{x:Static loc:Strings.CheckForUpdates}" Margin="5" Click="CheckUpdates_Click" Width="385"/>
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="{x:Static loc:Strings.Language}">
+                        <ComboBox x:Name="LanguagePreferenceComboBox" Margin="5">
+                            <ComboBoxItem Content="{x:Static loc:Strings.SystemLanguage}" Tag="System"/>
+                            <ComboBoxItem Content="{x:Static loc:Strings.Hungarian}" Tag="Hungarian"/>
+                            <ComboBoxItem Content="{x:Static loc:Strings.English}" Tag="English"/>
+                        </ComboBox>
+                    </GroupBox>
+                    <GroupBox Header="{x:Static loc:Strings.ThemeAppearance}">
+                        <ComboBox x:Name="ThemePreferenceComboBox" Margin="5">
+                            <ComboBoxItem Content="{x:Static loc:Strings.SystemTheme}" Tag="System"/>
+                            <ComboBoxItem Content="{x:Static loc:Strings.LightTheme}" Tag="Light"/>
+                            <ComboBoxItem Content="{x:Static loc:Strings.DarkTheme}" Tag="Dark"/>
+                        </ComboBox>
+                    </GroupBox>
+                    <GroupBox Header="{x:Static loc:Strings.SavedGames}">
+                        <StackPanel>
+                            <CheckBox x:Name="ContinueSaved" Content="{x:Static loc:Strings.AlwaysContinueSavedGame}" Margin="0,0,0,8"/>
+                            <CheckBox x:Name="SaveExit" Content="{x:Static loc:Strings.AlwaysSaveOnExit}" Margin="0,0,0,8"/>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </ScrollViewer>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+                <Button Classes="dialog-button" Content="{x:Static loc:Strings.Ok}" Width="105" Click="OK_Click" Margin="0,0,10,0"/>
+                <Button Classes="dialog-button" Content="{x:Static loc:Strings.Cancel}" Width="105" Click="Cancel_Click"/>
             </StackPanel>
-        </ScrollViewer>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <Button Classes="dialog-button" Content="{x:Static loc:Strings.Ok}" Width="105" Click="OK_Click" Margin="0,0,10,0"/>
-            <Button Classes="dialog-button" Content="{x:Static loc:Strings.Cancel}" Width="105" Click="Cancel_Click"/>
-        </StackPanel>
-        <GroupBox Header="{x:Static loc:Strings.Mods}" Grid.Row="1">
-            <StackPanel>
-                
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Button Classes="mod-button" Content="{x:Static loc:Strings.InstallModPlatform}" Click="InstallModPlatform_Click"/>
-                    <Button Classes="mod-button" Content="{x:Static loc:Strings.OpenModsFolder}" Click="OpenModFolder_Click" Grid.Column="1"/>
-                </Grid>
+            <GroupBox Header="{x:Static loc:Strings.Mods}" Grid.Row="1">
+                <StackPanel>
 
-                <Button Classes="mod-button" Content="{x:Static loc:Strings.InstallModBrowser}" Click="InstallModBrowser_Click"/>
-                <Button Classes="mod-button" x:Name="InstallThemeBrowser" Content="{x:Static loc:Strings.InstallThemeBrowser}" IsEnabled="False" Click="InstallThemeBrowser_Click"/>
-                <ProgressBar x:Name="ModDownloadProgress" Margin="5" Height="8" IsIndeterminate="True" IsVisible="False"/>
-            </StackPanel>
-        </GroupBox>
-    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Classes="mod-button" Content="{x:Static loc:Strings.InstallModPlatform}" Click="InstallModPlatform_Click"/>
+                        <Button Classes="mod-button" Content="{x:Static loc:Strings.OpenModsFolder}" Click="OpenModFolder_Click" Grid.Column="1"/>
+                    </Grid>
+
+                    <Button Classes="mod-button" Content="{x:Static loc:Strings.InstallModBrowser}" Click="InstallModBrowser_Click"/>
+                    <Button Classes="mod-button" x:Name="InstallThemeBrowser" Content="{x:Static loc:Strings.InstallThemeBrowser}" IsEnabled="False" Click="InstallThemeBrowser_Click"/>
+                    <ProgressBar x:Name="ModDownloadProgress" Margin="5" Height="8" IsIndeterminate="True" IsVisible="False"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+    </ScrollViewer>
 </Window>
