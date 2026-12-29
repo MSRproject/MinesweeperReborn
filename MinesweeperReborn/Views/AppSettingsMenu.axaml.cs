@@ -94,7 +94,8 @@ namespace MinesweeperReborn.Views
         {
             const string manifestUrl = "https://raw.githubusercontent.com/vgeri108/Packages/refs/heads/main/ModLoader/ModLoaderFiles.txt";
             string linksPath = Path.Combine(Path.GetTempPath(), "MODlinks.txt");
-            ModDownloadProgress.IsVisible = true;
+            ProgressWindow progress = new();
+            _ = progress.ShowDialog(this);
             try
             {
                 await Wget.DownloadAsync(manifestUrl, linksPath);
@@ -108,7 +109,7 @@ namespace MinesweeperReborn.Views
             }
             finally
             {
-                ModDownloadProgress.IsVisible = false;
+                progress.Close();
             }
 
             string? result = await MessageBoxManager.GetMessageBoxCustom(new MessageBoxCustomParams
@@ -132,7 +133,8 @@ namespace MinesweeperReborn.Views
         {
             const string manifestUrl = "https://raw.githubusercontent.com/vgeri108/Packages/refs/heads/main/ModBrowser/ModBrowserFIles.txt";
             string linksPath = Path.Combine(Path.GetTempPath(), "ModBrowserLinks.txt");
-            ModDownloadProgress.IsVisible = true;
+            ProgressWindow progress = new();
+            _ = progress.ShowDialog(this);
             try
             {
                 await Wget.DownloadAsync(manifestUrl, linksPath);
@@ -147,7 +149,7 @@ namespace MinesweeperReborn.Views
             }
             finally
             {
-                ModDownloadProgress.IsVisible = false;
+                progress.Close();
             }
 
             string? result = await MessageBoxManager.GetMessageBoxCustom(new MessageBoxCustomParams
