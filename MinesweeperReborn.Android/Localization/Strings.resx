@@ -280,7 +280,7 @@ Megnyitja a GitHub Releases oldalt?</value>
     <value>A Windows 7-es Aknakereső modern változata.</value>
   </data>
   <data name="AboutCredits" xml:space="preserve">
-    <value>Fejlesztette: vgeri108 · © 2026</value>
+    <value>Fejlesztette: vgeri108 · © 2026-2027</value>
   </data>
   <data name="AboutCommitHash" xml:space="preserve">
     <value>Commit: {0}</value>
@@ -451,7 +451,7 @@ Megnyitja a GitHub Releases oldalt?</value>
     <value>Szélesség (9–30):</value>
   </data>
   <data name="MinesRange" xml:space="preserve">
-    <value>Aknák (10-{1}):</value>
+    <value>Aknák ({0}-{1}):</value>
   </data>
   <data name="PlaySounds" xml:space="preserve">
     <value>Hangok lejátszása</value>
@@ -515,5 +515,8 @@ Megnyitja a GitHub Releases oldalt?</value>
   </data>
   <data name="DiscordState" xml:space="preserve">
     <value>{0}x{1} pálya {2} aknával</value>
+  </data>
+  <data name="SafeStart" xml:space="preserve">
+    <value>Biztonságos kezdés</value>
   </data>
 </root>

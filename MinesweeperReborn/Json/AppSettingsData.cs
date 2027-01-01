@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 vgeri108
+ * Copyright (C) 2026-2027 vgeri108
  *
  * This file is part of MinesweeperReborn.
  *
@@ -35,6 +35,7 @@ namespace MinesweeperReborn
         public bool AlwaysContinueSavedGame { get; set; }
         public bool AlwaysSaveGameOnExit { get; set; }
         public bool EnableQuestionMarks { get; set; }
+        public bool SafeStart {  get; set; }
         public bool AutomaticUpdateSearch { get; set; } = true;
         public AppThemePreference ThemePreference { get; set; } = AppThemePreference.System;
         public int MineVibration { get; set; }

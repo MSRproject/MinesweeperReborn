@@ -9,10 +9,11 @@
         <StyleInclude Source="avares://MsBox.Avalonia.Markdown/Controls/MarkdownView.axaml" />
         <Style Selector="Button.dialog-button">
             <Setter Property="CornerRadius" Value="3"/>
-            <Setter Property="Padding" Value="2,0,2,0"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="Padding" Value="12, 5"/>
         </Style>
         <Style Selector="Button.mod-button">
-            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="CornerRadius" Value="3"/>
             <Setter Property="Margin" Value="5"/>
             <Setter Property="Padding" Value="8,5"/>
             <Setter Property="HorizontalAlignment" Value="Stretch"/>

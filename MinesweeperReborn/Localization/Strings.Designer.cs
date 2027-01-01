@@ -77,7 +77,7 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fejlesztette: vgeri108 · © 2026.
+        ///   Looks up a localized string similar to Fejlesztette: vgeri108 · © 2026-2027.
         /// </summary>
         public static string AboutCredits {
             get {
@@ -361,6 +361,15 @@ namespace MinesweeperReborn.Localization {
         public static string DontSaveGame {
             get {
                 return ResourceManager.GetString("DontSaveGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Letöltés folyamatban....
+        /// </summary>
+        public static string DownloadInProgress {
+            get {
+                return ResourceManager.GetString("DownloadInProgress", resourceCulture);
             }
         }
         
@@ -865,6 +874,15 @@ namespace MinesweeperReborn.Localization {
         public static string RestartToApply {
             get {
                 return ResourceManager.GetString("RestartToApply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Biztonságos kezdés.
+        /// </summary>
+        public static string SafeStart {
+            get {
+                return ResourceManager.GetString("SafeStart", resourceCulture);
             }
         }
         

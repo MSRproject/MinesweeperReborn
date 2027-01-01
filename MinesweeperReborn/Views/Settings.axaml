@@ -6,7 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="MinesweeperReborn.Views.Settings"
         Width="430"
-        Height="440"
+        Height="450"
         CanResize="False"
         FontSize="12"
         Title="{x:Static loc:Strings.Settings}">
@@ -151,18 +151,26 @@
             <CheckBox x:Name="Sounds" Margin="0,0,0,8" IsChecked="True" >
                 <TextBlock Text="{x:Static loc:Strings.PlaySounds}"/>
             </CheckBox>
+
             <CheckBox x:Name="Tips" Margin="0,0,0,8" IsChecked="True">
                 <TextBlock Text="{x:Static loc:Strings.ShowTips}"/>
             </CheckBox>
+
             <CheckBox x:Name="ContinueSaved" Margin="0,0,0,8">
                 <TextBlock Text="{x:Static loc:Strings.AlwaysContinueSavedGame}"/>
             </CheckBox>
+
             <CheckBox x:Name="SaveExit" Margin="0,0,0,8">
                 <TextBlock Text="{x:Static loc:Strings.AlwaysSaveOnExit}"/>
             </CheckBox>
+
             <CheckBox x:Name="QuestionMarks" Margin="0,0,0,8" IsChecked="True">
                 <TextBlock Text="{x:Static loc:Strings.EnableQuestionMarks}"
                            TextWrapping="Wrap"/>
+            </CheckBox>
+
+            <CheckBox x:Name="SafeStart" Margin="0,0,0,8">
+                <TextBlock Text="{x:Static loc:Strings.SafeStart}"/>
             </CheckBox>
 
         </StackPanel>

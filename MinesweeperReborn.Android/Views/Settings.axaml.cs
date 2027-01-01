@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (C) 2026 vgeri108
+ * Copyright (C) 2026-2027 vgeri108
  *
  * This file is part of MinesweeperReborn.
  *
@@ -48,6 +48,7 @@ namespace MinesweeperReborn.Views
             tbHeight.Text = game.Height.ToString();
             tbWidth.Text = game.Width.ToString();
             tbMines.Text = game.MineCount.ToString();
+            SafeStart.IsChecked = CoreSettings.SafeStart;
 
             if (game.Height == PredefinedDifficulty.Get(Difficulty.Beginner).Height &&
                 game.Width == PredefinedDifficulty.Get(Difficulty.Beginner).Width &&
@@ -77,7 +78,7 @@ namespace MinesweeperReborn.Views
 
         private void CalcMaxMines()
         {
-            MaxMines = (int)Math.Round((Convert.ToInt32(tbHeight.Text) * Convert.ToInt32(tbWidth.Text)) * 0.80);
+            MaxMines = (int)Math.Floor((Convert.ToInt32(tbHeight.Text) * Convert.ToInt32(tbWidth.Text)) * 0.80);
             MineCountText.Text = string.Format(Strings.MinesRange, 10, MaxMines);
         }
         private void tbHeight_TextChanged(object? sender, TextChangedEventArgs e)
@@ -185,7 +186,7 @@ namespace MinesweeperReborn.Views
             AppSettings.AlwaysContinueSavedGame = (bool)ContinueSaved.IsChecked;
             AppSettings.AlwaysSaveGameOnExit = (bool)SaveExit.IsChecked;
             AppSettings.EnableQuestionMarks = (bool)QuestionMarks.IsChecked;
-
+            CoreSettings.SafeStart = (bool)SafeStart.IsChecked;
 
 
             if (game.Height != GameDetails.Height || game.Width != GameDetails.Width || game.MineCount != GameDetails.MineCount) NeedNewGame = true;

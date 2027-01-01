@@ -97,6 +97,16 @@
             <param name="board">Játéktábla cella státuszai</param>
             <returns>Minden cella fedett-e</returns>
         </member>
+        <member name="T:MinesweeperCore.CoreSettings">
+            <summary>
+            Minesweeper Core beállítások. Egyes értékek óvatlan módosításától a játék súlyos hibákba ütközhet!
+            </summary>
+        </member>
+        <member name="F:MinesweeperCore.CoreSettings.SafeStart">
+            <summary>
+            Biztonságos pályagenerálás. Ha be van kapcsolva az első kattintás alatt üres terület lesz.
+            </summary>
+        </member>
         <member name="T:MinesweeperCore.DifficultyNameManager">
             <summary>
             Egyedi nehézségek nevének mentése és lekérdezése.

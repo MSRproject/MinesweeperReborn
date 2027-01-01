@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 vgeri108
+ * Copyright (C) 2026-2027 vgeri108
  *
  * This file is part of MinesweeperReborn.
  *
@@ -17,9 +17,7 @@
  */
 
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 
@@ -40,26 +38,26 @@ namespace MinesweeperReborn
 
         public static void Save()
         {
+            AppSettingsData data = CreateSettingsData();
+
 #if BROWSER
             BrowserInterop.SetItem(
                 BrowserSettingsKey,
-                JsonSerializer.Serialize(CreateSettingsData(), AppSettingsJsonContext.Default.AppSettingsData));
+                JsonSerializer.Serialize(data, AppSettingsJsonContext.Default.AppSettingsData));
 #else
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-            File.WriteAllText(_path, JsonSerializer.Serialize(CreateSettingsData(), _jsonOptions));
+            File.WriteAllText(_path, JsonSerializer.Serialize(data, _jsonOptions));
 #endif
+
             HasSavedSettings = true;
         }
 
         public static AppSettingsData Load()
         {
+            string? json;
+
 #if BROWSER
-            string? json = BrowserInterop.GetItem(BrowserSettingsKey);
-            if (json is null)
-            {
-                HasSavedSettings = false;
-                return CreateSettingsData();
-            }
+            json = BrowserInterop.GetItem(BrowserSettingsKey);
 #else
             if (!File.Exists(_path))
             {
@@ -67,17 +65,30 @@ namespace MinesweeperReborn
                 return CreateSettingsData();
             }
 
-            string json = File.ReadAllText(_path);
-#endif
-#if BROWSER
-            AppSettingsData? data = JsonSerializer.Deserialize(json, AppSettingsJsonContext.Default.AppSettingsData);
-#else
-            AppSettingsData? data = JsonSerializer.Deserialize<AppSettingsData>(json, _jsonOptions);
+            json = File.ReadAllText(_path);
 #endif
 
-            if (data == null) throw new InvalidDataException("Hiba a fájl olvasása közben.");
+            if (json is null)
+            {
+                HasSavedSettings = false;
+                return CreateSettingsData();
+            }
+
+#if BROWSER
+            AppSettingsData? data = JsonSerializer.Deserialize(
+                json,
+                AppSettingsJsonContext.Default.AppSettingsData);
+#else
+            AppSettingsData? data = JsonSerializer.Deserialize<AppSettingsData>(
+                json,
+                _jsonOptions);
+#endif
+
+            if (data == null)
+                throw new InvalidDataException("Hiba a fájl olvasása közben.");
 
             HasSavedSettings = true;
+
             AppSettings.SaveFolder = data.SaveFolder;
             AppSettings.SaveFileOnExit = data.SaveFileOnExit;
             AppSettings.CurrentTheme = data.CurrentTheme;
@@ -89,6 +100,7 @@ namespace MinesweeperReborn
             AppSettings.AlwaysContinueSavedGame = data.AlwaysContinueSavedGame;
             AppSettings.AlwaysSaveGameOnExit = data.AlwaysSaveGameOnExit;
             AppSettings.EnableQuestionMarks = data.EnableQuestionMarks;
+            MinesweeperCore.CoreSettings.SafeStart = data.SafeStart;
             AppSettings.AutomaticUpdateSearch = data.AutomaticUpdateSearch;
             AppSettings.ThemePreference = data.ThemePreference;
             AppSettings.MineVibration = data.MineVibration;
@@ -111,6 +123,7 @@ namespace MinesweeperReborn
             AlwaysContinueSavedGame = AppSettings.AlwaysContinueSavedGame,
             AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
             EnableQuestionMarks = AppSettings.EnableQuestionMarks,
+            SafeStart = MinesweeperCore.CoreSettings.SafeStart,
             AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
             ThemePreference = AppSettings.ThemePreference,
             MineVibration = AppSettings.MineVibration,

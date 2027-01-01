@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using MinesweeperCore;
+using MinesweeperReborn.Localization;
 
 namespace MinesweeperReborn
 {
@@ -31,7 +32,7 @@ namespace MinesweeperReborn
 
                 var instance = Activator.CreateInstance(type);
                 var loadMethod = type.GetMethod("LoadMods", BindingFlags.Public | BindingFlags.Instance);
-                loadMethod?.Invoke(instance, new object[] { modsDir, game, draw, gameOver, loadGame, addMenuItem });
+                loadMethod?.Invoke(instance, new object[] { modsDir, game, Strings.Culture, draw, gameOver, loadGame, addMenuItem });
 
                 return instance;
             }

@@ -280,7 +280,7 @@ Open the GitHub Releases page?</value>
     <value>The modernized version of the Windows 7 Minesweeper.</value>
   </data>
   <data name="AboutCredits" xml:space="preserve">
-    <value>Developed by vgeri108 · © 2026</value>
+    <value>Developed by vgeri108 · © 2026-2027</value>
   </data>
   <data name="AboutCommitHash" xml:space="preserve">
     <value>Commit: {0}</value>
@@ -515,5 +515,8 @@ Open the GitHub Releases page?</value>
   </data>
   <data name="DiscordState" xml:space="preserve">
     <value>{0}x{1} board with {2} mines</value>
+  </data>
+  <data name="SafeStart" xml:space="preserve">
+    <value>Safe start</value>
   </data>
 </root>

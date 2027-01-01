@@ -1,0 +1,15 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:MinesweeperReborn.Localization;assembly=MinesweeperReborn"
+        x:Class="MinesweeperReborn.Views.ProgressWindow"
+        SizeToContent="Height"
+        Width="300"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Title="{x:Static loc:Strings.DownloadInProgress}">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="{x:Static loc:Strings.DownloadInProgress}" HorizontalAlignment="Center"/>
+        <ProgressBar IsIndeterminate="True" Height="8"/>
+    </StackPanel>
+</Window>
