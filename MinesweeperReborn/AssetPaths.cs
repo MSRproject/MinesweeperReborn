@@ -33,8 +33,10 @@ namespace MinesweeperReborn
 
         public static Bitmap LoadBitmap(string path)
         {
-            using Stream imageStream = File.OpenRead(path);
+            using Stream imageStream = OpenRead(path);
             return new Bitmap(imageStream);
         }
+
+        public static Stream OpenRead(string path) => File.OpenRead(path);
     }
 }

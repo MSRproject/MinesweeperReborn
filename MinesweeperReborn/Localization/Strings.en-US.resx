@@ -183,6 +183,27 @@
   <data name="Exit" xml:space="preserve">
     <value>Exit</value>
   </data>
+  <data name="BrowserExitInstruction" xml:space="preserve">
+    <value>You can exit by closing this browser tab.</value>
+  </data>
+  <data name="FieldMarkingSettings" xml:space="preserve">
+    <value>Cell marking settings</value>
+  </data>
+  <data name="InvalidCustomDifficulty" xml:space="preserve">
+    <value>Board size must be between 9×9 and 24×30, with 10 to 80% of its cells containing mines.</value>
+  </data>
+  <data name="LongPressDuration" xml:space="preserve">
+    <value>Long-press duration</value>
+  </data>
+  <data name="VibrationSettings" xml:space="preserve">
+    <value>Vibration settings</value>
+  </data>
+  <data name="MineVibrationDuration" xml:space="preserve">
+    <value>Mine vibration duration</value>
+  </data>
+  <data name="ActionVibrationDuration" xml:space="preserve">
+    <value>Action vibration duration</value>
+  </data>
   <data name="GameSettings" xml:space="preserve">
     <value>Game Settings</value>
   </data>

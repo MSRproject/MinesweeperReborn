@@ -49,28 +49,40 @@ public static class LanguageSettings
             throw new ArgumentOutOfRangeException(nameof(preference));
         }
 
+#if BROWSER
+        BrowserInterop.SetItem("minesweeper.language", preference.ToString());
+#else
         var settingsPath = GetSettingsPath();
         Directory.CreateDirectory(Path.GetDirectoryName(settingsPath)!);
         File.WriteAllText(settingsPath, preference.ToString());
+#endif
         Preference = preference;
     }
 
     private static LanguagePreference LoadPreference()
     {
+#if BROWSER
+        var value = BrowserInterop.GetItem("minesweeper.language");
+        if (value is null)
+            return LanguagePreference.System;
+#else
         var settingsPath = GetSettingsPath();
         if (!File.Exists(settingsPath))
-        {
             return LanguagePreference.System;
-        }
 
         var value = File.ReadAllText(settingsPath).Trim();
+#endif
         if (Enum.TryParse<LanguagePreference>(value, ignoreCase: true, out var preference) &&
             Enum.IsDefined(preference))
         {
             return preference;
         }
 
+#if BROWSER
+        throw new InvalidDataException($"Invalid language preference '{value}'.");
+#else
         throw new InvalidDataException($"Invalid language preference in '{settingsPath}'.");
+#endif
     }
 
     private static CultureInfo ResolveCulture(LanguagePreference preference)
@@ -93,6 +105,7 @@ public static class LanguageSettings
         };
     }
 
+#if !BROWSER
     private static string GetSettingsPath()
     {
         var applicationDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -103,4 +116,5 @@ public static class LanguageSettings
 
         return Path.Combine(applicationDataPath, ApplicationDirectoryName, SettingsFileName);
     }
+#endif
 }

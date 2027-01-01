@@ -18,9 +18,17 @@
 
 using System.Collections.Generic;
 using MinesweeperCore;
+using System.Text.Json.Serialization;
 
 namespace MinesweeperReborn
 {
+    [JsonSerializable(typeof(ThemeConfig))]
+    [JsonSerializable(typeof(ThemeGui))]
+    [JsonSerializable(typeof(ThemeSounds))]
+    internal partial class ThemeConfigJsonContext : JsonSerializerContext
+    {
+    }
+
     internal sealed class ThemeConfig
     {
         public string ThemeName { get; set; }

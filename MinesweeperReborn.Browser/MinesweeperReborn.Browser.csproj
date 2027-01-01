@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0-browser</TargetFramework>
+    <RootNamespace>MinesweeperReborn</RootNamespace>
+    <Version>1.1.2</Version>
+    <Nullable>enable</Nullable>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <WasmBuildNative>true</WasmBuildNative>
+    <DefineConstants>$(DefineConstants);BROWSER</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="..\MinesweeperReborn\Assets\Themes\**\*">
+      <Link>Assets\Themes\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </AvaloniaResource>
+    <Compile Include="..\MinesweeperReborn\AppSettings.cs" Link="Shared\AppSettings.cs" />
+    <Compile Include="..\MinesweeperReborn\BoardClicks.cs" Link="Shared\BoardClicks.cs" />
+    <Compile Include="..\MinesweeperReborn\Draw.cs" Link="Shared\Draw.cs" />
+    <Compile Include="..\MinesweeperReborn\GameDetails.cs" Link="Shared\GameDetails.cs" />
+    <Compile Include="..\MinesweeperReborn\ThemeConfig.cs" Link="Shared\ThemeConfig.cs" />
+    <Compile Include="..\MinesweeperReborn\ThemeManager.cs" Link="Shared\ThemeManager.cs" />
+    <Compile Include="..\MinesweeperReborn\Localization\LanguageSettings.cs" Link="Shared\Localization\LanguageSettings.cs" />
+    <Compile Include="..\MinesweeperReborn.Android\MobileTouchInput.cs" Link="Shared\MobileTouchInput.cs" />
+    <Compile Include="..\MinesweeperReborn\Localization\Strings.Designer.cs" Link="Shared\Localization\Strings.Designer.cs" />
+    <Compile Include="..\MinesweeperReborn\Json\AppSettingsData.cs" Link="Shared\Json\AppSettingsData.cs" />
+    <Compile Include="..\MinesweeperReborn\Json\JsonManager.cs" Link="Shared\Json\JsonManager.cs" />
+    <EmbeddedResource Include="..\MinesweeperReborn\Localization\Strings.resx" Link="Localization\Strings.resx" />
+    <EmbeddedResource Include="..\MinesweeperReborn\Localization\Strings.en-US.resx" Link="Localization\Strings.en-US.resx" />
+    <Reference Include="MinesweeperCore">
+      <HintPath>..\MinesweeperReborn\MinesweeperCore.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Browser" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <StaticWebAssetFingerprintPattern Include="JS" Pattern="*.js" Expression="#[.{fingerprint}]!" />
+  </ItemGroup>
+</Project>

@@ -34,9 +34,15 @@ namespace MinesweeperReborn
 
     internal class AppSettings
     {
+#if BROWSER
+        public static string SaveFolder = Path.Combine(Path.GetTempPath(), "MinesweeperReborn", "saves");
+        public static string SaveFileOnExit = Path.Combine(SaveFolder, "exit.mine");
+        public static readonly string StatisticsPath = Path.Combine(Path.GetTempPath(), "MinesweeperReborn", "Statistics.json");
+#else
         public static string SaveFolder = Path.Combine(AppContext.BaseDirectory, "saves");
         public static string SaveFileOnExit = Path.Combine(SaveFolder, "exit.mine");
         public static readonly string StatisticsPath = Path.Combine(AppContext.BaseDirectory, "Statistics.json");
+#endif
         public static string ModsDirectory = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "MinesweeperReborn",

@@ -29,18 +29,23 @@ namespace MinesweeperReborn
         private readonly Game game;
         private readonly Action drawBoard;
         private readonly Action gameOver;
+        private readonly Action? boardChanged;
         private bool gameStarted;
         private bool gameOverHandled;
 
-        public ButtonClicks(Game game, Action drawBoard, Action gameOver)
+        public ButtonClicks(Game game, Action drawBoard, Action gameOver, Action? boardChanged = null)
         {
             this.game = game;
             this.drawBoard = drawBoard;
             this.gameOver = gameOver;
+            this.boardChanged = boardChanged;
         }
 
         public void Button_LeftClick(object? sender, PointerPressedEventArgs e)
         {
+            if (e.Pointer.Type == PointerType.Touch)
+                return;
+
             if (e.GetCurrentPoint(null).Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonPressed)
                 return;
 
@@ -56,9 +61,15 @@ namespace MinesweeperReborn
             {
                 Sounds.PlayEveryClick();
             }
-            
+
+#if BROWSER
+            if (game.Status[(int)point.X, (int)point.Y] is CellStatus.Covered or CellStatus.Questioned
+                && AppSettings.MineVibration > 0)
+                BrowserInterop.Vibrate(AppSettings.MineVibration);
+#endif
             game.Dig((int)point.X, (int)point.Y);
             drawBoard();
+            boardChanged?.Invoke();
             HandleGameOver();
 
             e.Handled = true;
@@ -66,6 +77,9 @@ namespace MinesweeperReborn
 
         public void Button_RightClick(object? sender, PointerPressedEventArgs e)
         {
+            if (e.Pointer.Type == PointerType.Touch)
+                return;
+
             if (e.GetCurrentPoint(null).Properties.PointerUpdateKind != PointerUpdateKind.RightButtonPressed)
                 return;
 
@@ -76,11 +90,16 @@ namespace MinesweeperReborn
 
             int row = (int)point.X;
             int column = (int)point.Y;
+#if BROWSER
+            if (game.Status[row, column] != CellStatus.Uncovered && AppSettings.ActionVibration > 0)
+                BrowserInterop.Vibrate(AppSettings.ActionVibration);
+#endif
             game.Cycle(row, column);
             if (!AppSettings.EnableQuestionMarks && game.Status[row, column] == CellStatus.Questioned)
                 game.Cycle(row, column);
 
             drawBoard();
+            boardChanged?.Invoke();
             HandleGameOver();
 
             e.Handled = true;
@@ -88,11 +107,15 @@ namespace MinesweeperReborn
 
         public void Button_DoubleClick(object? sender, TappedEventArgs e)
         {
+            if (e.Pointer.Type == PointerType.Touch)
+                return;
+
             if (sender is not Button { Tag: Point point })
                 return;
 
             game.EasyMine((int)point.X, (int)point.Y);
             drawBoard();
+            boardChanged?.Invoke();
             HandleGameOver();
 
             e.Handled = true;
@@ -103,8 +126,17 @@ namespace MinesweeperReborn
             if (!game.IsGameOver || gameOverHandled)
                 return;
 
+#if BROWSER
             game.SaveStatistics(AppSettings.StatisticsPath);
             Statistics.Save(AppSettings.StatisticsPath);
+            BrowserPersistence.SaveStatistics();
+#else
+            if (!OperatingSystem.IsBrowser())
+            {
+                game.SaveStatistics(AppSettings.StatisticsPath);
+                Statistics.Save(AppSettings.StatisticsPath);
+            }
+#endif
             gameOverHandled = true;
             gameOver();
         }
