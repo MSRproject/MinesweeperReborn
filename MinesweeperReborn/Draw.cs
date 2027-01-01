@@ -91,6 +91,7 @@ namespace MinesweeperReborn
             hoveredCells.Clear();
             grid.Rows = game.Height;
             grid.Columns = game.Width;
+            grid.UseLayoutRounding = false;
             buttonBackground = new SolidColorBrush(ThemeManager.GameBoardButtonColor);
             cellHoverBrush = new SolidColorBrush(ThemeManager.GameBoardHoverColor);
             double boardScale = Math.Min(1d, 9d / Math.Max(game.Width, game.Height));
