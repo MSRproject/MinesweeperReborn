@@ -17,9 +17,7 @@
  */
 
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 
@@ -27,6 +25,7 @@ namespace MinesweeperReborn
 {
     internal class JsonManager
     {
+        private const string BrowserSettingsKey = "minesweeper.settings";
         private static readonly string _path = Path.Combine(AppContext.BaseDirectory, "AppSettings.json");
 
         private static readonly JsonSerializerOptions _jsonOptions = new()
@@ -35,64 +34,60 @@ namespace MinesweeperReborn
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         };
 
+        public static bool HasSavedSettings { get; private set; }
+
         public static void Save()
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-            var data = new AppSettingsData
-            {
-                SaveFolder = AppSettings.SaveFolder,
-                SaveFileOnExit = AppSettings.SaveFileOnExit,
-                CurrentTheme = AppSettings.CurrentTheme,
-                LastGameHeight = GameDetails.Height,
-                LastGameWidth = GameDetails.Width,
-                LastGameMineCount = GameDetails.MineCount,
-                Sounds = AppSettings.Sounds,
-                Tips = AppSettings.Tips,
-                AlwaysContinueSavedGame = AppSettings.AlwaysContinueSavedGame,
-                AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
-                EnableQuestionMarks = AppSettings.EnableQuestionMarks,
-                SafeStart = MinesweeperCore.CoreSettings.SafeStart,
-                AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
-                ThemePreference = AppSettings.ThemePreference,
-                MineVibration = AppSettings.MineVibration,
-                ActionVibration = AppSettings.ActionVibration,
-                LongPressDuration = AppSettings.LongPressDuration
-            };
+            AppSettingsData data = CreateSettingsData();
 
-            string json = JsonSerializer.Serialize(data, _jsonOptions);
-            File.WriteAllText(_path, json);
+#if BROWSER
+            BrowserInterop.SetItem(
+                BrowserSettingsKey,
+                JsonSerializer.Serialize(data, AppSettingsJsonContext.Default.AppSettingsData));
+#else
+            Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+            File.WriteAllText(_path, JsonSerializer.Serialize(data, _jsonOptions));
+#endif
+
+            HasSavedSettings = true;
         }
 
         public static AppSettingsData Load()
         {
+            string? json;
+
+#if BROWSER
+            json = BrowserInterop.GetItem(BrowserSettingsKey);
+#else
             if (!File.Exists(_path))
             {
-                return new AppSettingsData
-                {
-                    SaveFolder = AppSettings.SaveFolder,
-                    SaveFileOnExit = AppSettings.SaveFileOnExit,
-                    CurrentTheme = AppSettings.CurrentTheme,
-                    LastGameHeight = GameDetails.Height,
-                    LastGameWidth = GameDetails.Width,
-                    LastGameMineCount = GameDetails.MineCount,
-                    Sounds = AppSettings.Sounds,
-                    Tips = AppSettings.Tips,
-                    AlwaysContinueSavedGame = AppSettings.AlwaysContinueSavedGame,
-                    AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
-                    EnableQuestionMarks = AppSettings.EnableQuestionMarks,
-                    SafeStart = MinesweeperCore.CoreSettings.SafeStart,
-                    AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
-                    ThemePreference = AppSettings.ThemePreference,
-                    MineVibration = AppSettings.MineVibration,
-                    ActionVibration = AppSettings.ActionVibration,
-                    LongPressDuration = AppSettings.LongPressDuration
-                };
+                HasSavedSettings = false;
+                return CreateSettingsData();
             }
 
-            string json = File.ReadAllText(_path);
-            AppSettingsData? data = JsonSerializer.Deserialize<AppSettingsData>(json, _jsonOptions);
+            json = File.ReadAllText(_path);
+#endif
 
-            if (data == null) throw new InvalidDataException("Hiba a fájl olvasása közben.");
+            if (json is null)
+            {
+                HasSavedSettings = false;
+                return CreateSettingsData();
+            }
+
+#if BROWSER
+            AppSettingsData? data = JsonSerializer.Deserialize(
+                json,
+                AppSettingsJsonContext.Default.AppSettingsData);
+#else
+            AppSettingsData? data = JsonSerializer.Deserialize<AppSettingsData>(
+                json,
+                _jsonOptions);
+#endif
+
+            if (data == null)
+                throw new InvalidDataException("Hiba a fájl olvasása közben.");
+
+            HasSavedSettings = true;
 
             AppSettings.SaveFolder = data.SaveFolder;
             AppSettings.SaveFileOnExit = data.SaveFileOnExit;
@@ -114,5 +109,26 @@ namespace MinesweeperReborn
 
             return data;
         }
+
+        private static AppSettingsData CreateSettingsData() => new()
+        {
+            SaveFolder = AppSettings.SaveFolder,
+            SaveFileOnExit = AppSettings.SaveFileOnExit,
+            CurrentTheme = AppSettings.CurrentTheme,
+            LastGameHeight = GameDetails.Height,
+            LastGameWidth = GameDetails.Width,
+            LastGameMineCount = GameDetails.MineCount,
+            Sounds = AppSettings.Sounds,
+            Tips = AppSettings.Tips,
+            AlwaysContinueSavedGame = AppSettings.AlwaysContinueSavedGame,
+            AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
+            EnableQuestionMarks = AppSettings.EnableQuestionMarks,
+            SafeStart = MinesweeperCore.CoreSettings.SafeStart,
+            AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
+            ThemePreference = AppSettings.ThemePreference,
+            MineVibration = AppSettings.MineVibration,
+            ActionVibration = AppSettings.ActionVibration,
+            LongPressDuration = AppSettings.LongPressDuration
+        };
     }
 }
