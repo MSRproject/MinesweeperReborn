@@ -385,10 +385,10 @@ Megnyitja a GitHub Releases oldalt?</value>
     <value>Igen</value>
   </data>
   <data name="ActionVibrationDuration" xml:space="preserve">
-    <value>Zászlózás rezgés időtartama (ms)</value>
+    <value>Zászlózás rezgés időtartama</value>
   </data>
   <data name="MineVibrationDuration" xml:space="preserve">
-    <value>Ásás rezgés időtartama (ms)</value>
+    <value>Ásás rezgés időtartama</value>
   </data>
   <data name="VibrationSettings" xml:space="preserve">
     <value>Rezgés</value>

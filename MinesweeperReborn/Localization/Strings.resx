@@ -199,10 +199,10 @@
     <value>Rezgésbeállítások</value>
   </data>
   <data name="MineVibrationDuration" xml:space="preserve">
-    <value>Akna rezgésének időtartama</value>
+    <value>Ásás rezgés időtartama</value>
   </data>
   <data name="ActionVibrationDuration" xml:space="preserve">
-    <value>Művelet rezgésének időtartama</value>
+    <value>Zászlózás rezgés időtartama</value>
   </data>
   <data name="GameSettings" xml:space="preserve">
     <value>Játék beállításai</value>

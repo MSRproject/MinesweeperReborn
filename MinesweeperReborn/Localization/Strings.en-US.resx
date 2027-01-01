@@ -199,10 +199,10 @@
     <value>Vibration settings</value>
   </data>
   <data name="MineVibrationDuration" xml:space="preserve">
-    <value>Mine vibration duration</value>
+    <value>Digging vibration duration</value>
   </data>
   <data name="ActionVibrationDuration" xml:space="preserve">
-    <value>Action vibration duration</value>
+    <value>Flagging vibration duration</value>
   </data>
   <data name="GameSettings" xml:space="preserve">
     <value>Game Settings</value>

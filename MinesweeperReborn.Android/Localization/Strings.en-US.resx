@@ -385,10 +385,10 @@ Open the GitHub Releases page?</value>
     <value>Yes</value>
   </data>
   <data name="ActionVibrationDuration" xml:space="preserve">
-    <value>Flagging vibration duration (ms)</value>
+    <value>Flagging vibration duration</value>
   </data>
   <data name="MineVibrationDuration" xml:space="preserve">
-    <value>Digging vibration duration (ms)</value>
+    <value>Digging vibration duration</value>
   </data>
   <data name="VibrationSettings" xml:space="preserve">
     <value>Vibration</value>
