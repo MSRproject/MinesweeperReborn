@@ -22,6 +22,7 @@
     <Compile Include="..\MinesweeperReborn\ThemeConfig.cs" Link="Shared\ThemeConfig.cs" />
     <Compile Include="..\MinesweeperReborn\ThemeManager.cs" Link="Shared\ThemeManager.cs" />
     <Compile Include="..\MinesweeperReborn\Localization\LanguageSettings.cs" Link="Shared\Localization\LanguageSettings.cs" />
+    <Compile Include="..\MinesweeperReborn.Android\MobileTouchInput.cs" Link="Shared\MobileTouchInput.cs" />
     <Compile Include="..\MinesweeperReborn\Localization\Strings.Designer.cs" Link="Shared\Localization\Strings.Designer.cs" />
     <Compile Include="..\MinesweeperReborn\Json\AppSettingsData.cs" Link="Shared\Json\AppSettingsData.cs" />
     <Compile Include="..\MinesweeperReborn\Json\JsonManager.cs" Link="Shared\Json\JsonManager.cs" />

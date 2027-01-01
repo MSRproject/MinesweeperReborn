@@ -21,6 +21,7 @@ internal sealed class MobileTouchInput : IDisposable
     private readonly Game game;
     private readonly Action drawBoard;
     private readonly Action gameOver;
+    private readonly Action? boardChanged;
     private readonly ScrollViewer scrollViewer;
     private readonly LayoutTransformControl boardTransform;
     private readonly Viewbox boardBaseViewbox;
@@ -43,7 +44,8 @@ internal sealed class MobileTouchInput : IDisposable
         Viewbox boardBaseViewbox,
         Game game,
         Action drawBoard,
-        Action gameOver)
+        Action gameOver,
+        Action? boardChanged)
     {
         this.scrollViewer = scrollViewer;
         this.boardTransform = boardTransform;
@@ -55,6 +57,7 @@ internal sealed class MobileTouchInput : IDisposable
         this.game = game;
         this.drawBoard = drawBoard;
         this.gameOver = gameOver;
+        this.boardChanged = boardChanged;
         holdTimer.Tick += OnHoldTimer;
 
         foreach (Control control in board.Children)
@@ -92,7 +95,8 @@ internal sealed class MobileTouchInput : IDisposable
         Viewbox boardBaseViewbox,
         Game game,
         Action drawBoard,
-        Action gameOver)
+        Action gameOver,
+        Action? boardChanged = null)
     {
         boardStarted = false;
         return new MobileTouchInput(
@@ -102,7 +106,8 @@ internal sealed class MobileTouchInput : IDisposable
             boardBaseViewbox,
             game,
             drawBoard,
-            gameOver);
+            gameOver,
+            boardChanged);
     }
 
     public void Dispose()
@@ -217,7 +222,7 @@ internal sealed class MobileTouchInput : IDisposable
                 Sounds.PlayEveryClick();
 
             if (game.Status[state.Row, state.Column] is CellStatus.Covered or CellStatus.Questioned)
-                VibrationHelper.Vibrate(AppSettings.MineVibration);
+                Vibrate(AppSettings.MineVibration);
             game.Dig(state.Row, state.Column);
         }
 
@@ -299,7 +304,7 @@ internal sealed class MobileTouchInput : IDisposable
         state.LongPress = true;
         Sounds.PlayFlag();
         if (game.Status[state.Row, state.Column] != CellStatus.Uncovered)
-            VibrationHelper.Vibrate(AppSettings.ActionVibration);
+            Vibrate(AppSettings.ActionVibration);
         game.Cycle(state.Row, state.Column);
         if (!AppSettings.EnableQuestionMarks && game.Status[state.Row, state.Column] == CellStatus.Questioned)
             game.Cycle(state.Row, state.Column);
@@ -309,12 +314,25 @@ internal sealed class MobileTouchInput : IDisposable
     private void DrawAndCheckGameOver()
     {
         drawBoard();
+        boardChanged?.Invoke();
         if (!game.IsGameOver)
             return;
 
         game.SaveStatistics(AppSettings.StatisticsPath);
         Statistics.Save(AppSettings.StatisticsPath);
+#if BROWSER
+        BrowserPersistence.SaveStatistics();
+#endif
         gameOver();
+    }
+
+    private static void Vibrate(int milliseconds)
+    {
+#if BROWSER
+        BrowserInterop.Vibrate(milliseconds);
+#else
+        VibrationHelper.Vibrate(milliseconds);
+#endif
     }
 
     private static double Distance(Point first, Point second)

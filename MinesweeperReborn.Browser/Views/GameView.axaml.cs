@@ -25,6 +25,7 @@ public partial class GameView : MobileView
     private bool timerPaused;
     private double pausedTimerSeconds;
     private readonly DispatcherTimer uiTimer = new() { Interval = TimeSpan.FromMilliseconds(100) };
+    private MobileTouchInput? mobileTouchInput;
 
     public override string DisplayTitle => Strings.AppTitle;
 
@@ -179,7 +180,17 @@ public partial class GameView : MobileView
 
     private void DrawGameBoard()
     {
-        _ = new Draw(game, GameBoard, MineCounter, OnGameOver, boardChanged: PersistGameIfNeeded);
+        Draw boardDraw = new(game, GameBoard, MineCounter, OnGameOver, boardChanged: PersistGameIfNeeded);
+        mobileTouchInput?.Dispose();
+        mobileTouchInput = MobileTouchInput.Attach(
+            GameBoard,
+            BoardScrollViewer,
+            BoardTransform,
+            BoardBaseViewbox,
+            game,
+            boardDraw.DrawBoard,
+            OnGameOver,
+            PersistGameIfNeeded);
     }
 
     private void PersistGameIfNeeded()

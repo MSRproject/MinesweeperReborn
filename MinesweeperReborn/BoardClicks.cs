@@ -43,6 +43,9 @@ namespace MinesweeperReborn
 
         public void Button_LeftClick(object? sender, PointerPressedEventArgs e)
         {
+            if (e.Pointer.Type == PointerType.Touch)
+                return;
+
             if (e.GetCurrentPoint(null).Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonPressed)
                 return;
 
@@ -74,6 +77,9 @@ namespace MinesweeperReborn
 
         public void Button_RightClick(object? sender, PointerPressedEventArgs e)
         {
+            if (e.Pointer.Type == PointerType.Touch)
+                return;
+
             if (e.GetCurrentPoint(null).Properties.PointerUpdateKind != PointerUpdateKind.RightButtonPressed)
                 return;
 
@@ -101,6 +107,9 @@ namespace MinesweeperReborn
 
         public void Button_DoubleClick(object? sender, TappedEventArgs e)
         {
+            if (e.Pointer.Type == PointerType.Touch)
+                return;
+
             if (sender is not Button { Tag: Point point })
                 return;
 
