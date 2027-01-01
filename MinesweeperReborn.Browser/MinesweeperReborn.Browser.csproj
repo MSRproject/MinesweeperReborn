@@ -28,10 +28,6 @@
     <Compile Include="..\MinesweeperReborn\Json\JsonManager.cs" Link="Shared\Json\JsonManager.cs" />
     <EmbeddedResource Include="..\MinesweeperReborn\Localization\Strings.resx" Link="Localization\Strings.resx" />
     <EmbeddedResource Include="..\MinesweeperReborn\Localization\Strings.en-US.resx" Link="Localization\Strings.en-US.resx" />
-    <Reference Include="MinesweeperCore">
-      <HintPath>..\MinesweeperReborn\MinesweeperCore.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
   </ItemGroup>
 
   <ItemGroup>
@@ -39,6 +35,7 @@
     <PackageReference Include="Avalonia.Browser" Version="12.1.4" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+	<PackageReference Include="vgeri108.MinesweeperCore" Version="1.0.2" />
   </ItemGroup>
 
   <ItemGroup>
