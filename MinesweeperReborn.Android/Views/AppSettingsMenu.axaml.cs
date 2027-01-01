@@ -57,7 +57,7 @@ public partial class AppSettingsMenu : MobileView
     private void Cancel_Click(object? sender, RoutedEventArgs e) => Close();
 
     private async void CheckUpdates_Click(object? sender, RoutedEventArgs e) =>
-        await MobileNavigation.LaunchUriAsync(new Uri("https://github.com/vgeri108/MinesweeperReborn/releases"));
+        await Update.CheckAndPrompt(automatic: false);
 
     private void MineVibrationSlider_ValueChanged(object? sender, RangeBaseValueChangedEventArgs e)
     {

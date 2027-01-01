@@ -81,6 +81,9 @@ public partial class GameView : MobileView
         StartNewGame();
         if (MobileSaveGameHelper.IsThereAnySavedGame())
             await AskGameLoad();
+
+        if (AppSettings.AutomaticUpdateSearch)
+            Dispatcher.UIThread.Post(() => _ = Update.CheckAndPrompt(automatic: true));
     }
 
     public async void NewGame_Click(object? sender, RoutedEventArgs e)
@@ -192,7 +195,7 @@ public partial class GameView : MobileView
     public void Exit_Click(object? sender, RoutedEventArgs e) => RequestClose();
 
     public async void CheckForUpdates_Click(object? sender, RoutedEventArgs e) =>
-        await MobileNavigation.LaunchUriAsync(new Uri("https://github.com/vgeri108/MinesweeperReborn/releases"));
+        await Update.CheckAndPrompt(automatic: false);
 
     public async void Help_Click(object? sender, RoutedEventArgs e) =>
         await ShowDialogWithPausedTimer(new Help());
