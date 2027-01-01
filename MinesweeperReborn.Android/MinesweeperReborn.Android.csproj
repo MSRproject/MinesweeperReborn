@@ -74,6 +74,7 @@
     <PackageReference Include="SoundFlow" Version="1.4.2" />
     <PackageReference Include="vgeri108.MinesweeperCore" Version="1.0.2" />
     <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.3" />
+    <PackageReference Include="Xamarin.AndroidX.Core.Core.Ktx" Version="1.19.0.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -81,10 +82,6 @@
       <_Parameter1>CommitHash</_Parameter1>
       <_Parameter2>$(CommitHash)</_Parameter2>
     </AssemblyAttribute>
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\MinesweeperCore\MinesweeperCore\MinesweeperCore.csproj" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
