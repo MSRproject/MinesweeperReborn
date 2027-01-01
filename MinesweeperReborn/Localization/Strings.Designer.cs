@@ -698,7 +698,7 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Aknák (10-{1}):.
+        ///   Looks up a localized string similar to Aknák ({0}-{1}):.
         /// </summary>
         public static string MinesRange {
             get {
