@@ -1,5 +1,4 @@
-
-name: Deploy Web Version
+name: Web Deploy
 
 on:
   push:
@@ -29,8 +28,8 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - name: Install WebAssembly workload
-        run: dotnet workload install wasm-tools
+      - name: Restore WebAssembly workloads
+        run: dotnet workload restore MinesweeperReborn.Browser/MinesweeperReborn.Browser.csproj
 
       - name: Publish Browser project
         run: dotnet publish MinesweeperReborn.Browser/MinesweeperReborn.Browser.csproj -c Release
