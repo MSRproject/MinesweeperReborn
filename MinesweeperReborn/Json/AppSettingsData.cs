@@ -24,8 +24,8 @@ namespace MinesweeperReborn
 {
     internal class AppSettingsData
     {
-        public string SaveFolder {  get; set; }
-        public string SaveFileOnExit { get; set; }
+        public string SaveFolder { get; set; } = string.Empty;
+        public string SaveFileOnExit { get; set; } = string.Empty;
         public string CurrentTheme { get; set; } = "Default";
         public int LastGameHeight { get; set; } = GameDetails.Height;
         public int LastGameWidth { get; set; } = GameDetails.Width;

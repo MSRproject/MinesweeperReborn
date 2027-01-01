@@ -27,6 +27,7 @@ namespace MinesweeperReborn
 {
     internal class JsonManager
     {
+        private const string BrowserSettingsKey = "minesweeper.settings";
         private static readonly string _path = Path.Combine(AppContext.BaseDirectory, "AppSettings.json");
 
         private static readonly JsonSerializerOptions _jsonOptions = new()
@@ -35,63 +36,48 @@ namespace MinesweeperReborn
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         };
 
+        public static bool HasSavedSettings { get; private set; }
+
         public static void Save()
         {
+#if BROWSER
+            BrowserInterop.SetItem(
+                BrowserSettingsKey,
+                JsonSerializer.Serialize(CreateSettingsData(), AppSettingsJsonContext.Default.AppSettingsData));
+#else
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-            var data = new AppSettingsData
-            {
-                SaveFolder = AppSettings.SaveFolder,
-                SaveFileOnExit = AppSettings.SaveFileOnExit,
-                CurrentTheme = AppSettings.CurrentTheme,
-                LastGameHeight = GameDetails.Height,
-                LastGameWidth = GameDetails.Width,
-                LastGameMineCount = GameDetails.MineCount,
-                Sounds = AppSettings.Sounds,
-                Tips = AppSettings.Tips,
-                AlwaysContinueSavedGame = AppSettings.AlwaysContinueSavedGame,
-                AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
-                EnableQuestionMarks = AppSettings.EnableQuestionMarks,
-                AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
-                ThemePreference = AppSettings.ThemePreference,
-                MineVibration = AppSettings.MineVibration,
-                ActionVibration = AppSettings.ActionVibration,
-                LongPressDuration = AppSettings.LongPressDuration
-            };
-
-            string json = JsonSerializer.Serialize(data, _jsonOptions);
-            File.WriteAllText(_path, json);
+            File.WriteAllText(_path, JsonSerializer.Serialize(CreateSettingsData(), _jsonOptions));
+#endif
+            HasSavedSettings = true;
         }
 
         public static AppSettingsData Load()
         {
+#if BROWSER
+            string? json = BrowserInterop.GetItem(BrowserSettingsKey);
+            if (json is null)
+            {
+                HasSavedSettings = false;
+                return CreateSettingsData();
+            }
+#else
             if (!File.Exists(_path))
             {
-                return new AppSettingsData
-                {
-                    SaveFolder = AppSettings.SaveFolder,
-                    SaveFileOnExit = AppSettings.SaveFileOnExit,
-                    CurrentTheme = AppSettings.CurrentTheme,
-                    LastGameHeight = GameDetails.Height,
-                    LastGameWidth = GameDetails.Width,
-                    LastGameMineCount = GameDetails.MineCount,
-                    Sounds = AppSettings.Sounds,
-                    Tips = AppSettings.Tips,
-                    AlwaysContinueSavedGame = AppSettings.AlwaysContinueSavedGame,
-                    AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
-                    EnableQuestionMarks = AppSettings.EnableQuestionMarks,
-                    AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
-                    ThemePreference = AppSettings.ThemePreference,
-                    MineVibration = AppSettings.MineVibration,
-                    ActionVibration = AppSettings.ActionVibration,
-                    LongPressDuration = AppSettings.LongPressDuration
-                };
+                HasSavedSettings = false;
+                return CreateSettingsData();
             }
 
             string json = File.ReadAllText(_path);
+#endif
+#if BROWSER
+            AppSettingsData? data = JsonSerializer.Deserialize(json, AppSettingsJsonContext.Default.AppSettingsData);
+#else
             AppSettingsData? data = JsonSerializer.Deserialize<AppSettingsData>(json, _jsonOptions);
+#endif
 
             if (data == null) throw new InvalidDataException("Hiba a fájl olvasása közben.");
 
+            HasSavedSettings = true;
             AppSettings.SaveFolder = data.SaveFolder;
             AppSettings.SaveFileOnExit = data.SaveFileOnExit;
             AppSettings.CurrentTheme = data.CurrentTheme;
@@ -111,5 +97,25 @@ namespace MinesweeperReborn
 
             return data;
         }
+
+        private static AppSettingsData CreateSettingsData() => new()
+        {
+            SaveFolder = AppSettings.SaveFolder,
+            SaveFileOnExit = AppSettings.SaveFileOnExit,
+            CurrentTheme = AppSettings.CurrentTheme,
+            LastGameHeight = GameDetails.Height,
+            LastGameWidth = GameDetails.Width,
+            LastGameMineCount = GameDetails.MineCount,
+            Sounds = AppSettings.Sounds,
+            Tips = AppSettings.Tips,
+            AlwaysContinueSavedGame = AppSettings.AlwaysContinueSavedGame,
+            AlwaysSaveGameOnExit = AppSettings.AlwaysSaveGameOnExit,
+            EnableQuestionMarks = AppSettings.EnableQuestionMarks,
+            AutomaticUpdateSearch = AppSettings.AutomaticUpdateSearch,
+            ThemePreference = AppSettings.ThemePreference,
+            MineVibration = AppSettings.MineVibration,
+            ActionVibration = AppSettings.ActionVibration,
+            LongPressDuration = AppSettings.LongPressDuration
+        };
     }
 }

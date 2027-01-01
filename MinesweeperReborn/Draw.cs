@@ -45,11 +45,17 @@ namespace MinesweeperReborn
 
         private Dictionary<object, Bitmap> ImageCache = new Dictionary<object, Bitmap>();
 
-        public Draw(Game game, UniformGrid grid, TextBlock mineCounter, Action gameOver, bool useMobileTouchInput = false)
+        public Draw(
+            Game game,
+            UniformGrid grid,
+            TextBlock mineCounter,
+            Action gameOver,
+            bool useMobileTouchInput = false,
+            Action? boardChanged = null)
         {
             this.game = game;
             this.grid = grid;
-            buttonClicks = new ButtonClicks(game, DrawBoard, gameOver);
+            buttonClicks = new ButtonClicks(game, DrawBoard, gameOver, boardChanged);
             this.mineCounter = mineCounter;
             this.useMobileTouchInput = useMobileTouchInput;
 

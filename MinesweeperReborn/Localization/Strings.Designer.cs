@@ -149,6 +149,15 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Művelet rezgésének időtartama.
+        /// </summary>
+        public static string ActionVibrationDuration {
+            get {
+                return ResourceManager.GetString("ActionVibrationDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Haladó.
         /// </summary>
         public static string Advanced {
@@ -244,6 +253,15 @@ namespace MinesweeperReborn.Localization {
         public static string BeginnerMineCount {
             get {
                 return ResourceManager.GetString("BeginnerMineCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A böngészőlap bezárásával léphetsz ki..
+        /// </summary>
+        public static string BrowserExitInstruction {
+            get {
+                return ResourceManager.GetString("BrowserExitInstruction", resourceCulture);
             }
         }
         
@@ -370,6 +388,15 @@ namespace MinesweeperReborn.Localization {
         public static string Exit {
             get {
                 return ResourceManager.GetString("Exit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mezőjelölési beállítások.
+        /// </summary>
+        public static string FieldMarkingSettings {
+            get {
+                return ResourceManager.GetString("FieldMarkingSettings", resourceCulture);
             }
         }
         
@@ -590,6 +617,15 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A tábla mérete legyen 9×9–24×30, az aknák száma pedig 10 és a mezők 80%-a között..
+        /// </summary>
+        public static string InvalidCustomDifficulty {
+            get {
+                return ResourceManager.GetString("InvalidCustomDifficulty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Érvénytelen GitHub-verziócímke: {0}.
         /// </summary>
         public static string InvalidReleaseVersion {
@@ -644,11 +680,29 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hosszú érintés időtartama.
+        /// </summary>
+        public static string LongPressDuration {
+            get {
+                return ResourceManager.GetString("LongPressDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Aknák (10-{1}):.
         /// </summary>
         public static string MinesRange {
             get {
                 return ResourceManager.GetString("MinesRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Akna rezgésének időtartama.
+        /// </summary>
+        public static string MineVibrationDuration {
+            get {
+                return ResourceManager.GetString("MineVibrationDuration", resourceCulture);
             }
         }
         
@@ -1228,6 +1282,15 @@ namespace MinesweeperReborn.Localization {
         public static string UpdateTitle {
             get {
                 return ResourceManager.GetString("UpdateTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rezgésbeállítások.
+        /// </summary>
+        public static string VibrationSettings {
+            get {
+                return ResourceManager.GetString("VibrationSettings", resourceCulture);
             }
         }
         

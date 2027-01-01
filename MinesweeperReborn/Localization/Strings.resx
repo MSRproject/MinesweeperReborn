@@ -183,6 +183,27 @@
   <data name="Exit" xml:space="preserve">
     <value>Kilépés</value>
   </data>
+  <data name="BrowserExitInstruction" xml:space="preserve">
+    <value>A böngészőlap bezárásával léphetsz ki.</value>
+  </data>
+  <data name="FieldMarkingSettings" xml:space="preserve">
+    <value>Mezőjelölési beállítások</value>
+  </data>
+  <data name="InvalidCustomDifficulty" xml:space="preserve">
+    <value>A tábla mérete legyen 9×9–24×30, az aknák száma pedig 10 és a mezők 80%-a között.</value>
+  </data>
+  <data name="LongPressDuration" xml:space="preserve">
+    <value>Hosszú érintés időtartama</value>
+  </data>
+  <data name="VibrationSettings" xml:space="preserve">
+    <value>Rezgésbeállítások</value>
+  </data>
+  <data name="MineVibrationDuration" xml:space="preserve">
+    <value>Akna rezgésének időtartama</value>
+  </data>
+  <data name="ActionVibrationDuration" xml:space="preserve">
+    <value>Művelet rezgésének időtartama</value>
+  </data>
   <data name="GameSettings" xml:space="preserve">
     <value>Játék beállításai</value>
   </data>

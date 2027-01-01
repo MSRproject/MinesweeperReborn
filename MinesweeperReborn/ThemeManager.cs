@@ -41,8 +41,8 @@ namespace MinesweeperReborn
 
         public static void LoadTheme(string themeName)
         {
-            using Stream configStream = File.OpenRead(AssetPaths.GetPath("Themes", themeName, "ThemeConfig.json"));
-            ThemeConfig? config = JsonSerializer.Deserialize<ThemeConfig>(configStream);
+            using Stream configStream = AssetPaths.OpenRead(AssetPaths.GetPath("Themes", themeName, "ThemeConfig.json"));
+            ThemeConfig? config = JsonSerializer.Deserialize(configStream, ThemeConfigJsonContext.Default.ThemeConfig);
 
             if (config == null)
             {
