@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 vgeri108
+ * Copyright (C) 2026-2027 vgeri108
  *
  * This file is part of MinesweeperReborn.
  *

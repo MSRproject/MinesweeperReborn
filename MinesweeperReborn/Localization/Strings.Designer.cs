@@ -77,7 +77,7 @@ namespace MinesweeperReborn.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fejlesztette: vgeri108 · © 2026.
+        ///   Looks up a localized string similar to Fejlesztette: vgeri108 · © 2026-2027.
         /// </summary>
         public static string AboutCredits {
             get {
