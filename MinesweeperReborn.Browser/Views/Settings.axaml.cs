@@ -45,6 +45,7 @@ namespace MinesweeperReborn.Views
             ContinueSaved.IsChecked = AppSettings.AlwaysContinueSavedGame;
             SaveExit.IsChecked = AppSettings.AlwaysSaveGameOnExit;
             QuestionMarks.IsChecked = AppSettings.EnableQuestionMarks;
+            SafeStart.IsChecked = CoreSettings.SafeStart;
             tbHeight.Text = game.Height.ToString();
             tbWidth.Text = game.Width.ToString();
             tbMines.Text = game.MineCount.ToString();
@@ -184,6 +185,7 @@ namespace MinesweeperReborn.Views
             AppSettings.AlwaysContinueSavedGame = ContinueSaved.IsChecked == true;
             AppSettings.AlwaysSaveGameOnExit = SaveExit.IsChecked == true;
             AppSettings.EnableQuestionMarks = QuestionMarks.IsChecked == true;
+            CoreSettings.SafeStart = SafeStart.IsChecked == true;
 
             if (game.Height != GameDetails.Height || game.Width != GameDetails.Width || game.MineCount != GameDetails.MineCount) NeedNewGame = true;
 
