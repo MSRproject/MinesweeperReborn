@@ -2,8 +2,8 @@
   <PropertyGroup>
     <TargetFramework>net10.0-browser</TargetFramework>
     <RootNamespace>MinesweeperReborn</RootNamespace>
-    <Version>1.1.4</Version>
-    <CommitHash>0610b63</CommitHash>
+    <Version>1.1.5</Version>
+    <CommitHash>ea36ed3</CommitHash>
     <Nullable>enable</Nullable>
     <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
