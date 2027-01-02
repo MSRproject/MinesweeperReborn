@@ -40,6 +40,23 @@
                         <CheckBox x:Name="SaveExit" Content="{x:Static loc:Strings.AlwaysSaveOnExit}" Margin="0,0,0,8"/>
                     </StackPanel>
                 </GroupBox>
+                <GroupBox Header="{x:Static loc:Strings.FieldMarkingSettings}">
+                    <StackPanel Spacing="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="70"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{x:Static loc:Strings.LongPressDuration}" Grid.Row="0" Grid.Column="0"/>
+                            <Slider x:Name="LongPressSlider" Minimum="0" Maximum="500" TickFrequency="5" IsSnapToTickEnabled="True" Grid.Row="1" Grid.Column="0" ValueChanged="LongPressSlider_ValueChanged"/>
+                            <TextBlock x:Name="LongPressValue" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" TextAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+                </GroupBox>
                 <GroupBox Header="{x:Static loc:Strings.VibrationSettings}">
                     <StackPanel Spacing="10">
                         <Grid>
